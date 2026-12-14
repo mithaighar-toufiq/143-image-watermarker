@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#143 Image Watermarker — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><svg width="48" height="48" viewBox="0 0 48 48" aria-label="logo"><rect x="5" y="9" width="38" height="30" rx="4" fill="none" stroke="#e07a3f" stroke-width="3"/><circle cx="16" cy="19" r="4" fill="#f0ead9"/><polygon points="5,39 19,25 28,33 34,28 43,39" fill="#e07a3f" opacity=".75"/><text x="24" y="30" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff" opacity=".85" font-family="Arial">WM</text></svg>
+<div><h1><span>#143</span> Image Watermarker</h1><div class="sub">Intermediate &middot; stamp your photos locally</div></div></header>
+<main>
+<section class="card"><h2>Image</h2>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif">
+<button class="ghost" id="sampleBtn">Use generated sample image</button>
+<div class="msg" id="msg"></div>
+<h2 style="margin-top:20px">Watermark</h2>
+<label>Mode</label><select id="mode"><option value="text">Text</option><option value="badge">Logo badge (circle + text)</option></select>
+<label>Text</label><input type="text" id="wmText" value="© MITHAIGHAR TOUFIQ" maxlength="60">
+<div class="row"><div><label>Opacity <span id="opVal">55%</span></label><input type="range" id="opacity" min="5" max="100" value="55"></div>
+<div style="flex:0 0 70px"><label>Colour</label><input type="color" id="color" value="#ffffff"></div></div>
+<label>Size <span id="szVal">6%</span> of image width</label><input type="range" id="size" min="2" max="16" value="6">
+<label>Rotation <span id="rotVal">-18°</span></label><input type="range" id="rotation" min="-60" max="60" value="-18">
+<label>Position</label><div class="posGrid" id="posGrid"></div>
+<div class="check"><input type="checkbox" id="tile"><label for="tile" style="margin:0">Tile across whole image</label></div>
+<button class="main" id="dlBtn" disabled>Download watermarked PNG</button>
+<p class="sub" style="line-height:1.6">Everything happens on this device. Your image is never uploaded. Settings are remembered in localStorage.</p>
+</section>
+<section><div class="stage" id="stage"><div class="empty" id="emptyState">No image yet.<br>Upload a photo (PNG/JPG/WebP, max 12 MB)<br>or use the generated sample image.</div>
+<canvas id="cv" style="display:none"></canvas></div>
+<p class="sub" id="imgInfo" style="text-align:center;margin-top:10px"></p></section>
+</main><footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
